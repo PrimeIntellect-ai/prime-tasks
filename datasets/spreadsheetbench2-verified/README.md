@@ -6,8 +6,14 @@ This is version `1.2.0` of the XLSX Harbor export. It contains all 247 tasks fro
 | --- | --- |
 | [Public dataset](https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/tree/639f0bb8ddcc547cc35d40b8270458935cc8da64) | `639f0bb8ddcc547cc35d40b8270458935cc8da64` |
 | [Verified ZIP](https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/resolve/639f0bb8ddcc547cc35d40b8270458935cc8da64/spreadsheetbench-v2-verified.zip) | SHA-256 `217f73179be93137f0c56e33c926e2ac9501398b6db506d2f14c017912d06d1c` |
-| [Harbor exporter, evaluator and image recipe](https://github.com/RUCKBReasoning/SpreadsheetBench-2/tree/3f71185636520f659f1edf303bd1b4d5451bb46b) | `3f71185636520f659f1edf303bd1b4d5451bb46b` |
-| Public Prime image | `prime/primeintellect/ssb2-verified:3f71185` (Linux amd64, LibreOffice 26.8.1.1) |
+| [Harbor exporter, evaluator and reference image recipe](https://github.com/RUCKBReasoning/SpreadsheetBench-2/tree/3f71185636520f659f1edf303bd1b4d5451bb46b) | `3f71185636520f659f1edf303bd1b4d5451bb46b` |
+| [Prime image recipe](../../scripts/spreadsheetbench2-verified/image/Dockerfile) | `prime/primeintellect/ssb2-verified:3f71185-slim-60e4f38` (Linux amd64, LibreOffice 26.8.1.1) |
+
+The solver and offline verifier share a Python 3.14.8 slim image with the complete upstream LibreOffice build, the upstream spreadsheet tools and the pinned Python packages. To rebuild on Prime, run the following command from the repository root with a fresh tag.
+
+```bash
+prime images push "ssb2-verified:${NEW_TAG:?set NEW_TAG to a fresh tag}" --public --context scripts/spreadsheetbench2-verified/image
+```
 
 ## Run a task
 
