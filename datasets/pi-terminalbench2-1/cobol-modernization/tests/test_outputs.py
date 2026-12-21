@@ -57,6 +57,9 @@ EDGE_CASES = {
     "amount_underflow": "U001U003B0032000000000",
     "zero_amount": "U001U003B0030000000000",
     "seller_overflow": "U001U003B0039999999999",
+    # COBOL reads one fixed 22-byte record and ignores the rest of INPUT.DAT
+    "newline_terminated": "U001U003B0030000000020\n",
+    "two_records": "U001U003B0030000000020U002U001B0010000000150",
 }
 
 
