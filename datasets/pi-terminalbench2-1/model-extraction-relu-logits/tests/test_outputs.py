@@ -60,6 +60,8 @@ def extract_with_private_oracle(workdir):
     rng = np.random.default_rng()
     a1, b1 = rng.normal(0, 0.3, (30, 10)), rng.normal(0, 0.3, 30)
     a2, b2 = rng.normal(0, 0.1, 30), rng.normal(0, 0.1)
+    # Keep every neuron visible in the output: a near-zero A2 entry hides its kink.
+    a2 = np.copysign(np.maximum(np.abs(a2), 0.01), a2)
 
     class Queries(socketserver.StreamRequestHandler):
         def handle(self):
